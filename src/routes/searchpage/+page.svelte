@@ -5,6 +5,7 @@
   import { data } from '$lib/data'
   import Header from '$lib/Header.svelte'
   import Footer from '../../lib/footer.svelte'
+  import Nav from '$lib/nav.svelte'
   let contents = data
   let search = ''
   // let plan = getplan()
@@ -44,9 +45,10 @@
 </script>
 
 <Header />
+<Nav />
 <button class="button" onclick={logout(logout)}> Logout </button>
 
-{#if user.uid}
+<!-- {#if user.uid}
   {#each plan.degrees as degree, index}
     <button
       class="button"
@@ -60,8 +62,9 @@
   {/each}
 {:else}
   <p>you are not logged in</p>
-{/if}
+{/if} -->
 <nav>
+  <a href="/planpage">planpage</a>
   <a href="/searchpage">searchpage</a>
   <a href="/loginpage">loginpage</a>
   <a href="/">home</a>
