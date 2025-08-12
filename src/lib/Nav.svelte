@@ -6,6 +6,12 @@
 </nav>
 
 <style>
+  @media only screen and (max-width: 769px) {
+    nav {
+      display: none;
+    }
+  }
+
   nav {
     margin-bottom: 10px;
     padding: 15px;
