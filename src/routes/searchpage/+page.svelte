@@ -48,33 +48,7 @@
 <Nav />
 <button class="button" onclick={logout(logout)}> Logout </button>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
-<!-- {#if user.uid}
-  {#each plan.degrees as degree, index}
-    <button
-      class="button"
-      onclick={() => {
-        removeplan(index)
-        saveplan()
-      }}>Remove</button
-    >
 
-    {degree.name}
-  {/each}
-{:else}
-  <p>you are not logged in</p>
-{/if} -->
-<nav class="burger">
-  <a href="/">home</a>
-  <div class="myLinks">
-    <a href="/planpage">planpage</a>
-    <a href="/searchpage">searchpage</a>
-    <a href="/loginpage">loginpage</a>
-  </div>
-  <!-- "Hamburger menu" / "Bar icon" to toggle the navigation links -->
-  <a href="javascript:void(0);" class="icon" onclick={navbar}>
-    <i class="fa fa-bars"></i>
-  </a>
-</nav>
 <!-- binds text in search bar so it can be used in filter function -->
 <input class="text" placeholder="Search.." name="search" bind:value={search} />
 <!-- triggers filter function -->
@@ -117,21 +91,6 @@
 <Footer />
 
 <style>
-  @media only screen and (min-width: 769px) {
-    .burger {
-      display: none;
-    }
-  }
-  .myLinks {
-    /* Hide the links inside the navigation menu (except for logo/home) */
-
-    display: none;
-  }
-  a.icon {
-    background: black;
-    display: block;
-  }
-
   img {
     width: 15px;
   }
