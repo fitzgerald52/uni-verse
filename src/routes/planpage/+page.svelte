@@ -75,3 +75,47 @@ let content = getplans()
     </tbody>
   </table>
 {/await} -->
+
+<script>
+  import { onMount } from 'svelte'
+  import { user, plan } from '$lib/state.svelte.js'
+  import { getplan, saveplan, removeplan } from '$lib/db.js'
+  import { data } from '$lib/data'
+  import Header from '$lib/Header.svelte'
+  import Footer from '../../lib/footer.svelte'
+
+  // Wait for the page to be ready before checking localStorage
+  onMount(() => {
+    // // If the user was logged in before...
+    if (localStorage.getItem('user')) {
+      //   // Get the user data from localStorage
+      let data = JSON.parse(localStorage.getItem('user'))
+
+      // Set the person state with the user data
+      user.uid = data.uid
+      user.email = data.email
+      user.displayName = data.displayName
+      user.photoURL = data.photoURL
+
+      // Load their plan from Firebase
+      getplan()
+    }
+  })
+</script>
+
+<Header />
+{#if user.uid}
+  {#each plan.degrees as degree, index}
+    <button
+      class="button"
+      onclick={() => {
+        removeplan(index)
+        saveplan()
+      }}>Remove</button
+    >
+
+    {degree.name}
+  {/each}
+{:else}
+  <p>you are not logged in</p>
+{/if}

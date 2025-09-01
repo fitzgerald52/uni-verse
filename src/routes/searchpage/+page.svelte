@@ -1,10 +1,11 @@
 <script>
   import { onMount } from 'svelte'
   import { user, plan } from '$lib/state.svelte.js'
-  import { getplan, saveplan, removeplan, logout } from '$lib/db.js'
+  import { getplan, saveplan, removeplan, logout, navbar } from '$lib/db.js'
   import { data } from '$lib/data'
   import Header from '$lib/Header.svelte'
   import Footer from '../../lib/footer.svelte'
+  import Nav from '$lib/nav.svelte'
   let contents = data
   let search = ''
   // let plan = getplan()
@@ -44,28 +45,10 @@
 </script>
 
 <Header />
+<Nav />
 <button class="button" onclick={logout(logout)}> Logout </button>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
-{#if user.uid}
-  {#each plan.degrees as degree, index}
-    <button
-      class="button"
-      onclick={() => {
-        removeplan(index)
-        saveplan()
-      }}>Remove</button
-    >
-
-    {degree.name}
-  {/each}
-{:else}
-  <p>you are not logged in</p>
-{/if}
-<nav>
-  <a href="/searchpage">searchpage</a>
-  <a href="/loginpage">loginpage</a>
-  <a href="/">home</a>
-</nav>
 <!-- binds text in search bar so it can be used in filter function -->
 <input class="text" placeholder="Search.." name="search" bind:value={search} />
 <!-- triggers filter function -->

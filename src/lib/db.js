@@ -95,3 +95,12 @@ export async function logout() {
   // Sign out from Firebase
   await signOut(auth)
 }
+
+export async function navbar() {
+  var x = document.querySelector('.myLinks')
+  if (x.style.display === 'block') {
+    x.style.display = 'none'
+  } else {
+    x.style.display = 'block'
+  }
+}
